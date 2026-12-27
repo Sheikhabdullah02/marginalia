@@ -33,26 +33,27 @@ def draw(ax, title, **settings):
     ax.set(title=title, xlabel="Alcohol (scaled)", ylabel="Malic acid (scaled)")
 
 
-rows = {}
-for kernel, name in KERNELS.items():
-    rows[name] = {
-        label: f"{100 * s.mean():.1f} ± {100 * s.std():.1f}"
-        for label, s in (("2 measurements", cross_val_score(svm(kernel=kernel), two, y, cv=folds)),
-                         ("all 13", cross_val_score(svm(kernel=kernel), everything, y, cv=folds)))
-    }
-print(pd.DataFrame(rows).T.to_string(), "\n")
+if __name__ == "__main__":
+    rows = {}
+    for kernel, name in KERNELS.items():
+        rows[name] = {
+            label: f"{100 * s.mean():.1f} ± {100 * s.std():.1f}"
+            for label, s in (("2 measurements", cross_val_score(svm(kernel=kernel), two, y, cv=folds)),
+                             ("all 13", cross_val_score(svm(kernel=kernel), everything, y, cv=folds)))
+        }
+    print(pd.DataFrame(rows).T.to_string(), "\n")
 
-fig, axes = plt.subplots(2, 2, figsize=(10, 8.6))
-for ax, (kernel, name) in zip(axes.flat, KERNELS.items()):
-    draw(ax, f"{name}: {rows[name]['2 measurements'].split()[0]}%", kernel=kernel)
-fig.tight_layout()
-fig.savefig("kernels.png", dpi=130)
+    fig, axes = plt.subplots(2, 2, figsize=(10, 8.6))
+    for ax, (kernel, name) in zip(axes.flat, KERNELS.items()):
+        draw(ax, f"{name}: {rows[name]['2 measurements'].split()[0]}%", kernel=kernel)
+    fig.tight_layout()
+    fig.savefig("kernels.png", dpi=130)
 
-fig, axes = plt.subplots(2, 4, figsize=(15, 7.6))
-for row, setting, values in ((axes[0], "C", (0.01, 1, 100, 10_000)), (axes[1], "gamma", (0.01, 0.5, 10, 100))):
-    for ax, value in zip(row, values):
-        score = cross_val_score(svm(kernel="rbf", **{setting: value}), two, y, cv=folds).mean()
-        print(f"{setting} = {value}: {score:.1%}")
-        draw(ax, f"{setting} = {value:g}: {score:.1%}", kernel="rbf", **{setting: value})
-fig.tight_layout()
-fig.savefig("c-and-gamma.png", dpi=130)
+    fig, axes = plt.subplots(2, 4, figsize=(15, 7.6))
+    for row, setting, values in ((axes[0], "C", (0.01, 1, 100, 10_000)), (axes[1], "gamma", (0.01, 0.5, 10, 100))):
+        for ax, value in zip(row, values):
+            score = cross_val_score(svm(kernel="rbf", **{setting: value}), two, y, cv=folds).mean()
+            print(f"{setting} = {value}: {score:.1%}")
+            draw(ax, f"{setting} = {value:g}: {score:.1%}", kernel="rbf", **{setting: value})
+    fig.tight_layout()
+    fig.savefig("c-and-gamma.png", dpi=130)

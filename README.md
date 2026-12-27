@@ -29,4 +29,13 @@ pip install -r requirements.txt
 python marginalia.py
 ```
 
-Scores are averages over 100 train and test splits. The data comes with scikit-learn.
+## Test it
+
+```bash
+python -m unittest
+```
+
+## Limits
+
+- Scores are averages over 100 train and test splits, and the splits differ by 2 to 7 points. The kernels are too close to rank on all 13 measurements.
+- 178 wines from three growers is a small and easy dataset, included with scikit-learn. Other data may favour another kernel.
