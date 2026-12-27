@@ -1,4 +1,4 @@
-# Marginalia
+# Marginalia: support vector machine kernels compared
 
 What the kernel in a support vector machine really changes, shown on 178 wines from three growers.
 
